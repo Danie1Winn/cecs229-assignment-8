@@ -96,5 +96,40 @@ def andSearch(inverseIndex, query):
     return result
 
 def main():
-    print()
+    print("Task 0.6.7 & 0.6.8")
+    try:
+        with open("stories_small.txt", "r", encoding="utf-8") as f:
+            docs = f.readlines()
+    except FileNotFoundError:
+        print("Error: Couldn't find file to open, make sure they are in the same directory.")
+        return
+    
+    temp_index = {}
+    for doc_id, text in enumerate(docs):
+        words = text.split()
+        for word in words:
+            if word not in temp_index:
+                temp_index[word] = set()
+            temp_index[word].add(doc_id)
+
+    # Task 0.6.7
+    query_or = ['soccer', 'Brazil']
+    print(f"Task 0.6.7 - Or Search\nLooking for ANY: {query_or}")
+    result_or = orSearch(temp_index, query_or)
+    print(f"Found in document IDs: {result_or}")
+
+    # Task 0.6.8
+    query_and = ['World', 'Cup']
+    print(f"\nTask 0.6.8 - And Search\nLooking for ALL: {query_and}")
+    result_and = andSearch(temp_index, query_and)
+    print(f"Found document IDs: {result_and}")
+
+    # Fail case
+    query_fail = ['World', 'Cup', 'Zebra']
+    print(f"\nTask 0.6.8 - Fail Case And Search\nLooking for ALL: {query_fail}")
+    result_fail = andSearch(temp_index, query_fail)
+    print(f"Found in document IDs: {result_fail}")
+
+if __name__ == "__main__":
+    main()
     
