@@ -79,10 +79,22 @@ def andSearch(inverseIndex, query):
     >>> idx == makeInverseIndex(['Johann Sebastian Bach', 'Johannes Brahms', 'Johann Strauss the Younger', 'Johann Strauss the Elder', ' Johann Christian Bach',  'Carl Philipp Emanuel Bach'])
     True
     """
-    pass
+    if not query:
+        return set()
+    
+    if query[0] not in inverseIndex:
+        return set()
+    
+    result = set(inverseIndex[query[0]])
+
+    for word in query[1:]:
+        if word in inverseIndex:
+            result = result & inverseIndex[word]
+        else:
+            return set()
+    
+    return result
 
 def main():
-    print("Task 0.6.7")
-    
-
+    print()
     
