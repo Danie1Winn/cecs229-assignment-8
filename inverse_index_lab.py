@@ -52,7 +52,13 @@ def orSearch(inverseIndex, query):
     >>> idx == makeInverseIndex(['Johann Sebastian Bach', 'Johannes Brahms', 'Johann Strauss the Younger', 'Johann Strauss the Elder', ' Johann Christian Bach',  'Carl Philipp Emanuel Bach'])
     True
     """
-    pass
+    result = set()
+
+    for word in query:
+        if word in inverseIndex:
+            result = result | inverseIndex[word]    # union of the sets
+
+    return result
 
 
 
@@ -75,3 +81,8 @@ def andSearch(inverseIndex, query):
     """
     pass
 
+def main():
+    print("Task 0.6.7")
+    
+
+    
